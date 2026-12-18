@@ -5,11 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rishabh Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/sheryjs/dist/Shery.css" /> <!-- Recommended -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
         integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="icon" href="image/logo.png">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -50,34 +52,87 @@
                 </div>
             </div>
             <!-- Home section image start -->
-            <div class="home-right">
-                <img src="image/home.png" alt="">
+            <div class="home-right" id="home-right">
+                <div class="image-wrapper">
+                    <img src="image/home_background_c9d8ff.png" alt="">
+                    <img id="img1" src="image/me_c9d8ff_smaller.png" alt="">
+                </div>
             </div>
         </section>
         <!-- Home section end -->
         <!-- About section Start -->
-        <!-- <section id="about"> -->
-            <!-- About details -->
-            <!-- <div class="about-left">
-                <h2>Developer by Skill, <span>Creator by Mindset</span></h2>
-                <p>I'm a passionate Full Stack Developer with knowledge of the MERN Stack, Python, PHP, C and C++. I enjoy building modern, responsive web applications and solving real-world problems through technology. I'm always eager to learn new skills and turn creative ideas into practical projects.</p>
-            </div> -->
+        <section id="about">
 
-            <!-- About image -->
-            <!-- <div class="about-right">
+            <div class="about-left">
+            </div>
+            
+            <div class="about-right">
+                <p>ABOUT ME</p>
+                <h2>Developer by Skill,
+                    <span>Creator by Mindset</span>
+                </h2>
 
-            </div> -->
+                <p>
+                    I'm a passionate Full Stack Developer with knowledge
+                    of the MERN Stack, Python, PHP, C and C++.
+                    I enjoy building modern, responsive web applications
+                    and solving real-world problems through technology.
+                    I'm always eager to learn new skills and turn
+                    creative ideas into practical projects.
+                </p>
 
-        <!-- </section> -->
+                <a href="#project" class="about-btn">Explore My Work</a>
+            </div>
 
+        </section>
+        <div class="skills-slider">
+            <div class="skills-track">
+
+                <div class="skill-card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3>Full Stack MERN Developer</h3>
+                </div>
+
+                <div class="skill-card">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Web Developer</h3>
+                </div>
+
+                <div class="skill-card">
+                    <i class="fa-solid fa-terminal"></i>
+                    <h3>Python, PHP, C & C++ Programmer</h3>
+                </div>
+
+                <div class="skill-card">
+                    <i class="fa-solid fa-rocket"></i>
+                    <h3>Aspiring Software Developer</h3>
+                </div>
+
+            </div>
+        </div>
 
     </main>
     <footer>
         <!-- footer -->
     </footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"
-        integrity="sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js"></script>
+
+    <!-- ControlKit -->
+    <script src="https://cdn.jsdelivr.net/gh/automat/controlkit.js@master/bin/controlKit.min.js"></script>
+
+    <!-- Shery CSS/JS -->
+    <script src="https://unpkg.com/sheryjs/dist/Shery.js"></script>
+
+    <!-- Your JS -->
     <script src="app.js"></script>
 </body>
 

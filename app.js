@@ -1,3 +1,4 @@
+Shery.imageEffect(".image-wrapper", { style: 5, config:{"a":{"value":2,"range":[0,30]},"b":{"value":0.75,"range":[-1,1]},"zindex":{"value":-9996999,"range":[-9999999,9999999]},"aspect":{"value":1.3023050665439344},"ignoreShapeAspect":{"value":true},"shapePosition":{"value":{"x":0,"y":0}},"shapeScale":{"value":{"x":0.5,"y":0.5}},"shapeEdgeSoftness":{"value":0,"range":[0,0.5]},"shapeRadius":{"value":0,"range":[0,2]},"currentScroll":{"value":0},"scrollLerp":{"value":0.07},"gooey":{"value":true},"infiniteGooey":{"value":true},"growSize":{"value":4,"range":[1,15]},"durationOut":{"value":1,"range":[0.1,5]},"durationIn":{"value":1.5,"range":[0.1,5]},"displaceAmount":{"value":0.5},"masker":{"value":true},"maskVal":{"value":1.12,"range":[1,5]},"scrollType":{"value":0},"geoVertex":{"range":[1,64],"value":1},"noEffectGooey":{"value":true},"onMouse":{"value":1},"noise_speed":{"value":0.2,"range":[0,10]},"metaball":{"value":0.35,"range":[0,2]},"discard_threshold":{"value":0.5,"range":[0,1]},"antialias_threshold":{"value":0.02,"range":[0,0.1]},"noise_height":{"value":0.5,"range":[0,2]},"noise_scale":{"value":10,"range":[0,100]}}, gooey:true })
 gsap.from("#navbar", {
     y: -20,
     opacity: 0,
@@ -33,44 +34,44 @@ const text = document.querySelector(".details .text span");
 
 
 // Main fucntion for typing and deleting animation
-function typeEffect(){
+function typeEffect() {
 
     // Get the current word form the word array
     let currentWord = words[wordIndex];
 
     // If isDelete is false, start typing characters
-    if(!isDelete){
+    if (!isDelete) {
 
         // Display characters one by one
-        text.innerText = currentWord.substring(0, charIndex+1);
+        text.innerText = currentWord.substring(0, charIndex + 1);
 
         // Increase character count after typing
         charIndex++;
 
         // Check if the complete word has been typed
-        if(charIndex == currentWord.length){
+        if (charIndex == currentWord.length) {
 
             // Enable deleting mode
             isDelete = true;
 
             // Wait 1.5 seconds before deleting the word
-            setTimeout(typeEffect,1500);
+            setTimeout(typeEffect, 1500);
 
             // Stop the current function execution
             return;
         }
     }
     // If isDelete is true, start deleting characters
-    else{
+    else {
 
         // Remove the last character from the displayed word
-        text.textContent = currentWord.substring(0, charIndex-1);
+        text.textContent = currentWord.substring(0, charIndex - 1);
 
         // Decrease character count after deleting
         charIndex--;
 
         // Check if the complete word has been deleted
-        if(charIndex == 0){
+        if (charIndex == 0) {
 
             // Switch back to typing mode
             isDelete = false;
@@ -89,3 +90,35 @@ function typeEffect(){
 
 // Start the typing animation
 typeEffect();
+
+
+// Select element
+const track = document.querySelector('.skills-track');
+
+// create duplicate track  
+track.innerHTML += track.innerHTML;
+
+// cal total width because 
+const width = track.scrollWidth/2;
+
+
+gsap.to(track, {
+    x: -width,
+    duration:10,
+    ease: "none",
+    repeat:-1
+})
+
+gsap.to(".image-wrapper", {
+    y: "90vh",
+    x: "-50vw",
+
+    scrollTrigger: {
+        trigger: "#about",
+        scroller: "body",
+        duration: 0.5,
+        start: "top 80%",
+        end: "top 50%",
+        scrub: 3,
+    }
+});
