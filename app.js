@@ -98,10 +98,10 @@ const track = document.querySelector('.skills-track');
 // create duplicate track  
 track.innerHTML += track.innerHTML;
 
-// cal total width because 
+// cal total width
 const width = track.scrollWidth/2;
 
-
+// amimation
 gsap.to(track, {
     x: -width,
     duration:10,
@@ -122,3 +122,16 @@ gsap.to(".image-wrapper", {
         scrub: 3,
     }
 });
+
+gsap.from("#about", {
+    y: 100,
+    opacity: 0,
+    scrollTrigger: {
+        trigger: "#about",
+        scroller:"body",
+        start: "top 80%",
+        marker:true,
+        end: "top 60%",
+        scrub: 3,
+    }
+})

@@ -209,7 +209,7 @@ body {
 
 .home-right {
     min-width: 45%;
-    height: 100vh;
+    height: 90vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -232,7 +232,7 @@ body {
 
 #about {
     width: 90%;
-    height: 90vh;
+    min-height: 70vh;
     margin-left: 5%;
     display: flex;
     align-items: start;
@@ -292,6 +292,7 @@ body {
 
 
 .skills-slider {
+    margin-top: 1.5rem;
     width: 100%;
     height: 10vh;
     overflow-x: hidden;
@@ -319,4 +320,56 @@ body {
 .skill-card i {
     font-size: 30px;
     color: var(--para-color);
+}
+
+
+.skill-page{
+    width: 90%;
+    margin-left: 5%;
+    /* border: 1px solid black; */
+}
+.skill-center{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60%;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.skill-center p:first-child {
+    color: var(--heading-color);
+    margin: 6rem 0 1rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill-center p:first-child::before,
+.skill-center p:first-child::after {
+    content: "";
+    width: 40px;
+    height: 3px;
+    background: var(--text-hover);
+}
+
+.skill-center h2{
+    font-size: 3.8rem;
+    color: var(--heading-color);
+}
+
+.skill-center h2 span{
+    color: var(--para-color);
+}
+.skill-center p:last-child{
+    color: var(--heading-color);
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 1rem 3rem;
+    font-size: 500;
 }
