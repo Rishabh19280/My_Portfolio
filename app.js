@@ -1,4 +1,4 @@
-Shery.imageEffect(".image-wrapper", { style: 5, config:{"a":{"value":2,"range":[0,30]},"b":{"value":0.75,"range":[-1,1]},"zindex":{"value":-9996999,"range":[-9999999,9999999]},"aspect":{"value":1.4830557151062607},"ignoreShapeAspect":{"value":true},"shapePosition":{"value":{"x":0,"y":0}},"shapeScale":{"value":{"x":0.5,"y":0.5}},"shapeEdgeSoftness":{"value":0,"range":[0,0.5]},"shapeRadius":{"value":0,"range":[0,2]},"currentScroll":{"value":0},"scrollLerp":{"value":0.07},"gooey":{"value":true},"infiniteGooey":{"value":true},"growSize":{"value":4,"range":[1,15]},"durationOut":{"value":1,"range":[0.1,5]},"durationIn":{"value":1.5,"range":[0.1,5]},"displaceAmount":{"value":0.5},"masker":{"value":false},"maskVal":{"value":1,"range":[1,5]},"scrollType":{"value":0},"geoVertex":{"range":[1,64],"value":1},"noEffectGooey":{"value":true},"onMouse":{"value":1},"noise_speed":{"value":0.2,"range":[0,10]},"metaball":{"value":0.2,"range":[0,2],"_gsap":{"id":24}},"discard_threshold":{"value":0.5,"range":[0,1]},"antialias_threshold":{"value":0,"range":[0,0.1]},"noise_height":{"value":0.5,"range":[0,2]},"noise_scale":{"value":10,"range":[0,100]}}    , gooey: true })
+Shery.imageEffect(".image-wrapper", { style: 5, config: { "a": { "value": 2, "range": [0, 30] }, "b": { "value": 0.75, "range": [-1, 1] }, "zindex": { "value": -9996999, "range": [-9999999, 9999999] }, "aspect": { "value": 1.4830557151062607 }, "ignoreShapeAspect": { "value": true }, "shapePosition": { "value": { "x": 0, "y": 0 } }, "shapeScale": { "value": { "x": 0.5, "y": 0.5 } }, "shapeEdgeSoftness": { "value": 0, "range": [0, 0.5] }, "shapeRadius": { "value": 0, "range": [0, 2] }, "currentScroll": { "value": 0 }, "scrollLerp": { "value": 0.07 }, "gooey": { "value": true }, "infiniteGooey": { "value": true }, "growSize": { "value": 4, "range": [1, 15] }, "durationOut": { "value": 1, "range": [0.1, 5] }, "durationIn": { "value": 1.5, "range": [0.1, 5] }, "displaceAmount": { "value": 0.5 }, "masker": { "value": false }, "maskVal": { "value": 1, "range": [1, 5] }, "scrollType": { "value": 0 }, "geoVertex": { "range": [1, 64], "value": 1 }, "noEffectGooey": { "value": true }, "onMouse": { "value": 1 }, "noise_speed": { "value": 0.2, "range": [0, 10] }, "metaball": { "value": 0.2, "range": [0, 2], "_gsap": { "id": 24 } }, "discard_threshold": { "value": 0.5, "range": [0, 1] }, "antialias_threshold": { "value": 0, "range": [0, 0.1] }, "noise_height": { "value": 0.5, "range": [0, 2] }, "noise_scale": { "value": 10, "range": [0, 100] } }, gooey: true })
 gsap.from("#navbar", {
     y: -20,
     opacity: 0,
@@ -156,8 +156,6 @@ const skills = [
 ]
 const skillLeft = document.querySelector(".skill-left");
 
-console.log(skillLeft);
-
 skills.forEach((skill) => {
     skillLeft.innerHTML += `<div class='skills-left-content'>
         <h4> ${skill.heading} </h4>
@@ -192,4 +190,173 @@ area.addEventListener("mouseenter", () => {
 area.addEventListener("mouseleave", () => {
     orbit.resume();
     logos.resume();
+});
+
+
+// Skill All
+const techStack = [
+    {
+        title: "Frontend Development",
+        icon: [
+            { name: "HTML", img: "image/html.png" },
+            { name: "CSS", img: "image/css.png" },
+            { name: "JavaScript", img: "image/js.png" },
+            { name: "Bootstrap", img: "image/bootstrap.png" },
+            { name: "React", img: "image/react.png" }
+        ]
+    },
+    {
+        title: "Backend Development",
+        icon: [
+            { name: "Node.js", img: "image/nodejs.png" },
+            { name: "Express.js", img: "image/express.png" },
+            { name: "MongoDB", img: "image/mongodb.png" },
+            { name: "PHP", img: "image/php.png" },
+        ]
+    },
+    {
+        title: "Programming Languages",
+        icon: [
+            { name: "C", img: "image/c.png" },
+            { name: "C++", img: "image/c++.png" },
+            { name: "Python", img: "image/python.png" },
+            { name: "JavaScript", img: "image/js.png" }
+        ]
+    },
+    {
+        title: "Database & Tools",
+        icon: [
+            { name: "MySQL", img: "image/mysql.png" },
+            { name: "MongoDB", img: "image/mongodb.png" },
+            { name: "Git", img: "image/git.png" },
+            { name: "GitHub", img: "image/github.png" }
+        ]
+    }
+];
+
+const technologiesBox = document.querySelector(".technologies-box");
+
+techStack.forEach((tech) => {
+    technologiesBox.innerHTML += `
+        <div class="tech-card">
+            <h3>${tech.title}</h3>
+
+            <div class="tech-icons">
+                ${tech.icon.map((item) => {
+        return `
+                        <div class="tech-item">
+                            <img src="${item.img}" alt="${item.name}">
+                            <p>${item.name}</p>
+                        </div>
+                    `;
+    }).join("")}
+            </div>
+        </div>
+    `;
+});
+
+gsap.from(".tech-card", {
+    y: 80,
+    opacity: 0,
+    duration: 1,
+    stagger: 0.2,
+
+    scrollTrigger: {
+        trigger: ".technologies",
+        scroller: "body",
+        start: "top 80%",
+    }
+});
+
+
+
+const projects = [
+     {
+        title: "Weather Forecast App",
+        description: "A responsive weather application built with React that provides real-time weather information, including temperature, humidity, wind speed, and weather conditions for any city.",
+        image: "image/project1.png",
+        technologies: [
+            "image/react.png",
+            "image/html.png",
+            "image/css.png",
+            "image/js.png"
+        ],
+        live: "https://weather-app-by-r.netlify.app/",
+        github: "https://github.com/Rishabh19280/WeatherApp"
+    },
+    {
+        title: " Todo App",
+        description: "A simple and responsive Todo List application built with HTML, CSS, and JavaScript. Users can add, delete, and manage daily tasks with an interactive interface.",
+        image: "image/project2.png",
+        technologies: [
+            "image/html.png",
+            "image/css.png",
+            "image/js.png"
+        ],
+        live: "https://todobyrishabh.netlify.app/",
+        github: "https://github.com/Rishabh19280/Todo-app"
+    },
+    {
+        title: "Expense Tracker",
+        description: "A simple and responsive Expense Tracker application built with HTML, CSS, and JavaScript. Users can add, search, and manage expenses, track total spending, view the number of transactions, and calculate average expenses.",
+        image: "image/project3.png",
+        technologies: [
+            "image/html.png",
+            "image/css.png",
+            "image/js.png"
+        ],
+        live: "https://expense-by.netlify.app/",
+        github: "https://github.com/Rishabh19280/ExpenseApp"
+    },
+    {
+        title: "Personal Portfolio Website",
+        description: "A modern and responsive personal portfolio website built with HTML, CSS, and JavaScript. It showcases my skills, technologies, projects, and contact information with a clean UI, smooth animations, and interactive elements.",
+        image: "image/project4.png",
+        technologies: [
+            "image/html.png",
+            "image/css.png",
+            "image/js.png"
+        ],
+        live: "https://rishabhshah.netlify.app/",
+        github: "https://github.com/Rishabh19280/My_Portfolio"
+    },
+   
+];
+
+const projectContainer = document.querySelector(".project-container");
+
+projects.forEach((project) => {
+
+    projectContainer.innerHTML += `
+        <div class="project-card">
+
+            <div class="project-image">
+                <img src="${project.image}" alt="${project.title}">
+            </div>
+
+            <div class="project-content">
+
+                <h3>${project.title}</h3>
+
+                <p>${project.description}</p>
+
+                <div class="project-tech">
+                    ${project.technologies.map((tech) => `
+                        <img src="${tech}" alt="Technology">
+                    `).join("")}
+                </div>
+
+                <div class="project-buttons">
+                    <a href="${project.live}" target="_blank">
+                        Live Demo ↗
+                    </a>
+
+                    <a href="${project.github}" target="_blank">
+                        Source Code
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    `;
 });
